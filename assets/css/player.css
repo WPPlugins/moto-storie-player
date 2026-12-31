@@ -60,6 +60,13 @@
 	color: var(--motostorie-soft);
 }
 
+.motostorie-player__show {
+	margin-top: 6px;
+	overflow-wrap: anywhere;
+	color: var(--motostorie-soft);
+	font-size: 14px;
+}
+
 .motostorie-player__live {
 	display: flex;
 	align-items: center;
@@ -395,4 +402,74 @@
 /* Keeps a sensible width when the block sits in a flexible row. */
 .wp-block-moto-storie-player-player {
 	min-width: min(100%, 260px);
+}
+
+/* Schedule and episodes: the look of the site, with only the layout set here. */
+
+.motostorie-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.motostorie-list li {
+	display: flex;
+	gap: 4px 16px;
+	align-items: baseline;
+	margin: 0;
+	padding: 12px 0;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	line-height: 1.4;
+}
+
+.motostorie-list li[hidden] {
+	display: none;
+}
+
+.motostorie-list li:last-child {
+	border-bottom: 0;
+}
+
+.motostorie-list__time {
+	flex: none;
+	min-width: 7em;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
+}
+
+.motostorie-list__name {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	font-weight: 600;
+}
+
+.motostorie-list__info {
+	display: block;
+	font-size: 0.9em;
+	font-weight: 400;
+}
+
+.motostorie-list__now {
+	flex: none;
+	padding: 2px 10px;
+	border-radius: 12px;
+	background: #cd192d;
+	color: #fff;
+	font-size: 0.8em;
+	font-weight: 600;
+}
+
+.motostorie-list__now[hidden] {
+	display: none;
+}
+
+@media (max-width: 480px) {
+	.motostorie-list li {
+		flex-wrap: wrap;
+	}
+
+	.motostorie-list__name {
+		flex-basis: 60%;
+	}
 }

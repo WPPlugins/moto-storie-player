@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "moto-storie-player/player",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"title": "Moto Storie Player",
 	"category": "media",
 	"icon": "format-audio",

@@ -17,8 +17,14 @@ if ( is_multisite() ) {
 		)
 	);
 	foreach ( $motostorie_player_sites as $motostorie_player_site ) {
-		delete_blog_option( $motostorie_player_site, 'motostorie_player_settings' );
+		switch_to_blog( $motostorie_player_site );
+		delete_option( 'motostorie_player_settings' );
+		delete_transient( 'motostorie_player_schedule' );
+		delete_transient( 'motostorie_player_episodes' );
+		restore_current_blog();
 	}
 } else {
 	delete_option( 'motostorie_player_settings' );
+	delete_transient( 'motostorie_player_schedule' );
+	delete_transient( 'motostorie_player_episodes' );
 }

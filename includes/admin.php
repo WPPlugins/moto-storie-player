@@ -76,7 +76,7 @@ add_action( 'admin_enqueue_scripts', 'motostorie_player_admin_assets' );
 function motostorie_player_privacy_policy() {
 	$text = sprintf(
 		'<p>%1$s</p><p><a href="https://radiomotostorie.it/privacy.html">%2$s</a></p>',
-		esc_html__( 'This site offers a player for the Moto Storie live stream. When you press Play, your browser connects to the servers of Moto Storie (radio.motostorie.blog and it.radio.motostorie.blog) to receive the audio, the title and the cover of the track. These servers receive your IP address, your browser type and the address of this site. Nothing is sent before you press Play.', 'moto-storie-player' ),
+		esc_html__( 'This site offers a player for the Moto Storie live stream. When you press Play, your browser connects to the servers of Moto Storie (radiomotostorie.it, radio.motostorie.blog and it.radio.motostorie.blog) to receive the audio, the title and the cover of the track and the name of the program. These servers receive your IP address, your browser type and the address of this site. Nothing is sent before you press Play.', 'moto-storie-player' ),
 		esc_html__( 'Moto Storie privacy policy', 'moto-storie-player' )
 	);
 	wp_add_privacy_policy_content( 'Moto Storie Player', wp_kses_post( $text ) );
@@ -156,8 +156,12 @@ function motostorie_player_settings_page() {
 				<p><code>[motostorie_player]</code></p>
 				<p><code>[motostorie_player layout="compact"]</code></p>
 				<p><code>[motostorie_player layout="button"]</code></p>
+				<h2><?php esc_html_e( 'Schedule and podcasts', 'moto-storie-player' ); ?></h2>
+				<p><?php esc_html_e( 'There are two more blocks, “Moto Storie Schedule” and “Moto Storie Episodes”, or these shortcodes:', 'moto-storie-player' ); ?></p>
+				<p><code>[motostorie_schedule]</code></p>
+				<p><code>[motostorie_episodes count="3"]</code></p>
 				<h2><?php esc_html_e( 'Privacy', 'moto-storie-player' ); ?></h2>
-				<p><?php esc_html_e( 'Audio, title and cover come from the Moto Storie servers, only after a visitor presses Play.', 'moto-storie-player' ); ?></p>
+				<p><?php esc_html_e( 'The browser of a visitor contacts the Moto Storie servers only after Play is pressed. The schedule and the episodes are read by your server, only if you add them.', 'moto-storie-player' ); ?></p>
 			</div>
 		</div>
 	</div>

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moto-storie-player/episodes",
+	"version": "1.1.0",
+	"title": "Moto Storie Episodes",
+	"category": "media",
+	"icon": "playlist-audio",
+	"description": "Shows the latest podcast episodes of Moto Storie.",
+	"keywords": [
+		"podcast",
+		"audio",
+		"episodes"
+	],
+	"textdomain": "moto-storie-player",
+	"attributes": {
+		"count": {
+			"type": "integer",
+			"minimum": 1,
+			"maximum": 20,
+			"default": 5
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "motostorie-player-lists-editor",
+	"style": "motostorie-player"
+}

@@ -14,6 +14,22 @@
 
 	var TIMEOUT = 12000;
 	var REFRESH = 20000;
+	var SCHEDULE_REFRESH = 900000;
+
+	// Chrome, Edge and the other Chromium browsers may wait about one minute before they play a live MP3.
+	// There the HLS version is used first, and the MP3, if needed, gets more time.
+	var isChromium = /Chrom(e|ium)\//.test( navigator.userAgent );
+	var useHls =
+		isChromium &&
+		!! config.hls &&
+		!! window.MediaSource &&
+		window.MediaSource.isTypeSupported( 'audio/mp4; codecs="mp4a.40.2"' );
+	var sources = config.streams.map( function ( url ) {
+		return { url: url, timeout: isChromium ? 75000 : TIMEOUT };
+	} );
+	if ( useHls ) {
+		sources.unshift( { url: config.hls, timeout: TIMEOUT, hls: true } );
+	}
 	var MAX_ATTEMPTS = 4;
 
 	var i18n = config.i18n;
@@ -21,10 +37,16 @@
 	var audio = null;
 	var state = 'idle'; // idle, loading, playing, error.
 	var attempts = 0;
+	var connection = 0;
+	var patience = TIMEOUT;
 	var watchdog = null;
 	var refresh = null;
 	var song = null;
 	var volume = 1;
+	var hls = null;
+	var hlsLibrary = null;
+	var programs = [];
+	var programsTime = 0;
 
 	function store( type, key, value ) {
 		try {
@@ -83,6 +105,13 @@
 		each( 'artist', function ( node ) {
 			setText( node, second );
 		} );
+		each( 'show', function ( node ) {
+			var show = state === 'playing' ? currentProgram() : '';
+			node.hidden = ! show;
+			setText( node, show ? i18n.onair.replace( '%s', function () {
+				return show;
+			} ) : '' );
+		} );
 		each( 'status', function ( node ) {
 			setText( node, status );
 		} );
@@ -120,20 +149,91 @@
 			return;
 		}
 		state = 'loading';
-		audio.src = config.streams[ attempts % config.streams.length ];
+		var source = sources[ attempts % sources.length ];
 		attempts++;
-		watchdog = setTimeout( connect, TIMEOUT );
-		var attempt = attempts;
+		connection++;
+		patience = source.timeout;
+		watchdog = setTimeout( connect, patience );
+		closeHls();
+		if ( source.hls ) {
+			openHls( source.url, connection );
+		} else {
+			audio.src = source.url;
+			start( connection );
+		}
+		draw();
+	}
+
+	function start( current ) {
 		var promise = audio.play();
 		if ( promise ) {
 			promise.catch( function ( error ) {
 				// The browser refused to play: trying another address would not help.
-				if ( attempt === attempts && error.name === 'NotAllowedError' ) {
+				if ( current === connection && error.name === 'NotAllowedError' ) {
 					stop( 'idle' );
 				}
 			} );
 		}
-		draw();
+	}
+
+	// hls.js comes with the plugin and is loaded only here, after Play, and only where it is needed.
+	function loadHlsLibrary() {
+		if ( ! hlsLibrary ) {
+			hlsLibrary = new Promise( function ( resolve, reject ) {
+				var script = document.createElement( 'script' );
+				script.src = config.hlsLibrary;
+				script.onload = function () {
+					if ( window.Hls ) {
+						resolve( window.Hls );
+					} else {
+						reject();
+					}
+				};
+				script.onerror = reject;
+				document.head.appendChild( script );
+			} );
+		}
+		return hlsLibrary;
+	}
+
+	function openHls( url, current ) {
+		loadHlsLibrary().then(
+			function ( Hls ) {
+				if ( current !== connection ) {
+					return;
+				}
+				hls = new Hls( { enableWorker: false, backBufferLength: 30 } );
+				hls.on( Hls.Events.ERROR, function ( event, data ) {
+					if ( data.fatal && current === connection ) {
+						retry();
+					}
+				} );
+				hls.loadSource( url );
+				hls.attachMedia( audio );
+				start( current );
+			},
+			function () {
+				if ( current === connection ) {
+					retry();
+				}
+			}
+		);
+	}
+
+	function closeHls() {
+		if ( hls ) {
+			hls.destroy();
+			hls = null;
+		}
+	}
+
+	function retry() {
+		if ( state === 'loading' || state === 'playing' ) {
+			clearTimeout( watchdog );
+			state = 'loading';
+			watchdog = setTimeout( connect, attempts > 1 ? 2000 : 0 );
+			draw();
+		}
 	}
 
 	function createAudio() {
@@ -150,21 +250,19 @@
 			state = 'playing';
 			draw();
 			if ( ! refresh ) {
-				loadSong();
+				tick();
 			}
 		} );
 		audio.addEventListener( 'waiting', function () {
 			if ( state === 'playing' ) {
 				clearTimeout( watchdog );
-				watchdog = setTimeout( connect, TIMEOUT );
+				watchdog = setTimeout( connect, patience );
 			}
 		} );
 		audio.addEventListener( 'error', function () {
-			if ( state === 'loading' || state === 'playing' ) {
-				clearTimeout( watchdog );
-				state = 'loading';
-				watchdog = setTimeout( connect, attempts > 1 ? 2000 : 0 );
-				draw();
+			// With HLS the library reports the errors that matter.
+			if ( ! hls ) {
+				retry();
 			}
 		} );
 		audio.addEventListener( 'ended', function () {
@@ -215,21 +313,85 @@
 		state = nextState;
 		song = null;
 		attempts = 0;
+		connection++;
 		clearTimeout( watchdog );
 		clearTimeout( refresh );
 		refresh = null;
+		closeHls();
 		audio.pause();
 		audio.removeAttribute( 'src' );
 		audio.load();
 		draw();
 	}
 
-	function loadSong() {
-		if ( ! config.nowplaying || ! window.fetch ) {
+	// Runs only while the audio plays.
+	function tick() {
+		if ( ! window.fetch ) {
 			return;
 		}
 		clearTimeout( refresh );
-		refresh = setTimeout( loadSong, REFRESH );
+		refresh = setTimeout( tick, REFRESH );
+		loadSong();
+		loadPrograms();
+		draw();
+	}
+
+	// The program on air, from the public API of Moto Storie. A live show wins over a playlist.
+	function currentProgram() {
+		var now = Date.now();
+		var best = null;
+		programs.forEach( function ( program ) {
+			if ( program.start > now || program.end <= now ) {
+				return;
+			}
+			if (
+				! best ||
+				( program.live && ! best.live ) ||
+				( program.live === best.live && program.start >= best.start )
+			) {
+				best = program;
+			}
+		} );
+		return best ? best.name : '';
+	}
+
+	function loadPrograms() {
+		if (
+			! config.schedule ||
+			! document.querySelector( '[data-motostorie-show]' ) ||
+			Date.now() - programsTime < SCHEDULE_REFRESH
+		) {
+			return;
+		}
+		programsTime = Date.now();
+		window
+			.fetch( config.schedule, { credentials: 'omit' } )
+			.then( function ( response ) {
+				return response.ok ? response.json() : null;
+			} )
+			.then( function ( data ) {
+				if ( ! data || ! Array.isArray( data.programmi ) ) {
+					return;
+				}
+				programs = data.programmi.map( function ( item ) {
+					return {
+						name: String( item.nome || '' ),
+						live: !! item.diretta,
+						start: Date.parse( item.inizio ),
+						end: Date.parse( item.fine ),
+					};
+				} );
+				draw();
+			} )
+			.catch( function () {
+				// Optional, like the title: the next try is in fifteen minutes.
+			} );
+	}
+
+	function loadSong() {
+		if ( ! config.nowplaying ) {
+			return;
+		}
 		window
 			.fetch( config.nowplaying, { credentials: 'omit' } )
 			.then( function ( response ) {

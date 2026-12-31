@@ -35,7 +35,10 @@ function motostorie_player_init() {
 	$config  = array(
 		'name'       => $station['name'],
 		'streams'    => array_values( array_map( 'esc_url_raw', (array) $station['streams'] ) ),
+		'hls'        => esc_url_raw( $station['hls'] ),
+		'hlsLibrary' => MOTOSTORIE_PLAYER_URL . 'assets/vendor/hls/hls.light.min.js?ver=1.7.5',
 		'nowplaying' => esc_url_raw( $station['nowplaying'] ),
+		'schedule'   => esc_url_raw( $station['schedule'] ),
 		'i18n'       => array(
 			/* translators: %s: name of the station. */
 			'play'       => sprintf( __( 'Listen to %s', 'moto-storie-player' ), $station['name'] ),
@@ -44,6 +47,8 @@ function motostorie_player_init() {
 			'listen'     => __( 'Listen live', 'moto-storie-player' ),
 			'connecting' => __( 'Connecting…', 'moto-storie-player' ),
 			'playing'    => __( 'Now playing live', 'moto-storie-player' ),
+			/* translators: %s: name of the program on air. */
+			'onair'      => __( 'On air: %s', 'moto-storie-player' ),
 			'error'      => __( 'The stream is not available right now. Try again in a moment.', 'moto-storie-player' ),
 		),
 	);
@@ -203,6 +208,9 @@ function motostorie_player_get_markup( $args ) {
 					<?php endif; ?>
 					<span class="motostorie-player__title" data-motostorie-title><?php echo esc_html( $station['name'] ); ?></span>
 					<span class="motostorie-player__artist" data-motostorie-artist><?php esc_html_e( 'Listen live', 'moto-storie-player' ); ?></span>
+					<?php if ( ! $is_bar ) : ?>
+						<span class="motostorie-player__show" data-motostorie-show hidden></span>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 			<div class="motostorie-player__controls">

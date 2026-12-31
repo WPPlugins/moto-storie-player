@@ -87,7 +87,8 @@ add_action( 'admin_init', 'motostorie_player_register_settings' );
 /**
  * Addresses of the station.
  *
- * Nothing here is contacted until a visitor presses Play.
+ * The browser of a visitor contacts nothing here before Play is pressed. The schedule and the
+ * episodes are read by the server of the site, only when their blocks are used (includes/lists.php).
  *
  * @return array
  */
@@ -99,13 +100,27 @@ function motostorie_player_get_station() {
 			'https://it.radio.motostorie.blog/listen/motostorie/radio.mp3',
 			'https://radio.motostorie.blog/listen/motostorie/radio.mp3',
 		),
+		'hls'        => 'https://radiomotostorie.it/radio/live-web.m3u8',
 		'nowplaying' => 'https://radio.motostorie.blog/api/nowplaying/motostorie',
+		'schedule'   => 'https://radiomotostorie.it/api/v1/palinsesto',
+		'episodes'   => 'https://radiomotostorie.it/api/v1/puntate',
 	);
 
 	/**
 	 * Filters the station data, for example to play another AzuraCast station.
 	 *
-	 * @param array $station Keys: name, website, streams (array of URLs), nowplaying (AzuraCast "now playing" URL).
+	 * @param array $station Keys: name, website, streams (array of URLs), hls (HLS playlist, used by Chrome and Edge),
+	 *                       nowplaying (AzuraCast "now playing" URL), schedule and episodes (Moto Storie API URLs).
 	 */
-	return wp_parse_args( apply_filters( 'motostorie_player_station', $station ), $station );
+	$filtered = wp_parse_args( apply_filters( 'motostorie_player_station', $station ), $station );
+
+	// Another station: whatever was not replaced still belongs to Moto Storie and must not be mixed in.
+	if ( $filtered['streams'] !== $station['streams'] ) {
+		foreach ( array( 'hls', 'nowplaying', 'schedule', 'episodes' ) as $key ) {
+			if ( $filtered[ $key ] === $station[ $key ] ) {
+				$filtered[ $key ] = '';
+			}
+		}
+	}
+	return $filtered;
 }
