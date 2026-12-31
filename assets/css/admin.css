@@ -1,0 +1,62 @@
+.motostorie-admin__columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	align-items: flex-start;
+	margin-top: 16px;
+	max-width: 1080px;
+}
+
+.motostorie-admin__form {
+	flex: 2 1 440px;
+	box-sizing: border-box;
+	padding: 24px 28px 4px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.motostorie-admin__form fieldset {
+	margin-bottom: 26px;
+}
+
+.motostorie-admin__form legend {
+	margin-bottom: 8px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.motostorie-admin__option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 34px;
+	font-size: 14px;
+}
+
+.motostorie-admin__option input[type="checkbox"],
+.motostorie-admin__option input[type="radio"] {
+	margin: 0;
+}
+
+.motostorie-admin__row {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 24px;
+}
+
+.motostorie-admin__side {
+	flex: 1 1 340px;
+}
+
+.motostorie-admin__side h2 {
+	margin: 24px 0 10px;
+}
+
+.motostorie-admin__side h2:first-child {
+	margin-top: 0;
+}
+
+.motostorie-admin__side p {
+	font-size: 14px;
+}

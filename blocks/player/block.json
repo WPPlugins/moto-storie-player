@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "moto-storie-player/player",
+	"version": "1.0.0",
+	"title": "Moto Storie Player",
+	"category": "media",
+	"icon": "format-audio",
+	"description": "Lets visitors listen to the Moto Storie live stream.",
+	"keywords": [ "radio", "audio", "live" ],
+	"textdomain": "moto-storie-player",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [ "card", "compact", "button" ],
+			"default": "card"
+		},
+		"theme": {
+			"type": "string",
+			"enum": [ "", "dark", "light", "auto" ],
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "motostorie-player-block",
+	"viewScript": "motostorie-player",
+	"style": "motostorie-player"
+}

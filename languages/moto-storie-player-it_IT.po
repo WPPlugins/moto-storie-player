@@ -1,0 +1,222 @@
+# Copyright (C) 2026 Moto Storie
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Last-Translator: Moto Storie\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-22T13:30:00+00:00\n"
+"POT-Creation-Date: 2026-12-22T13:18:18+00:00\n"
+"Project-Id-Version: Moto Storie Player 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/moto-storie-player\n"
+"X-Domain: moto-storie-player\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: moto-storie-player.php:3
+#: includes/admin.php:17
+#: includes/admin.php:117
+msgid "Moto Storie Player"
+msgstr "Moto Storie Player"
+
+#. Plugin URI of the plugin
+#: moto-storie-player.php:4
+msgid "https://radiomotostorie.it/per-il-tuo-sito.html"
+msgstr ""
+
+#. Description of the plugin
+#: moto-storie-player.php:5
+msgid "Let your visitors listen to Moto Storie, the Italian live stream dedicated to motorcyclists: block, shortcode and optional bottom bar."
+msgstr "Fai ascoltare ai tuoi visitatori Moto Storie, la diretta italiana dedicata ai motociclisti: blocco, shortcode e barra in basso facoltativa."
+
+#. Author of the plugin
+#: moto-storie-player.php:9
+msgid "Moto Storie"
+msgstr "Moto Storie"
+
+#. Author URI of the plugin
+#: moto-storie-player.php:10
+msgid "https://radiomotostorie.it/"
+msgstr ""
+
+#: includes/admin.php:40
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: includes/admin.php:79
+msgid "This site offers a player for the Moto Storie live stream. When you press Play, your browser connects to the servers of Moto Storie (radio.motostorie.blog and it.radio.motostorie.blog) to receive the audio, the title and the cover of the track. These servers receive your IP address, your browser type and the address of this site. Nothing is sent before you press Play."
+msgstr "Questo sito offre un player per ascoltare la diretta di Moto Storie. Quando premi Play, il tuo browser si collega ai server di Moto Storie (radio.motostorie.blog e it.radio.motostorie.blog) per ricevere l'audio, il titolo e la copertina del brano. Questi server ricevono il tuo indirizzo IP, il tipo di browser e l'indirizzo di questo sito. Prima che tu prema Play non viene inviato nulla."
+
+#: includes/admin.php:80
+msgid "Moto Storie privacy policy"
+msgstr "Informativa sulla privacy di Moto Storie"
+
+#: includes/admin.php:111
+#: includes/render.php:74
+msgid "Dark"
+msgstr "Scuro"
+
+#: includes/admin.php:112
+#: includes/render.php:75
+msgid "Light"
+msgstr "Chiaro"
+
+#: includes/admin.php:113
+#: includes/render.php:76
+msgid "Same as the device"
+msgstr "Come il dispositivo"
+
+#: includes/admin.php:123
+msgid "Bottom bar"
+msgstr "Barra in basso"
+
+#: includes/admin.php:125
+msgid "Show the bar on every page"
+msgstr "Mostra la barra su tutte le pagine"
+
+#: includes/admin.php:126
+msgid "Visitors can close it"
+msgstr "I visitatori possono chiuderla"
+
+#: includes/admin.php:130
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: includes/admin.php:136
+msgid "Button color"
+msgstr "Colore del pulsante"
+
+#: includes/admin.php:137
+msgid "Show the cover of the track"
+msgstr "Mostra la copertina del brano"
+
+#: includes/admin.php:140
+msgid "Link to Moto Storie"
+msgstr "Link a Moto Storie"
+
+#: includes/admin.php:141
+msgid "Show a link to the Moto Storie website under the player"
+msgstr "Mostra sotto il player un link al sito di Moto Storie"
+
+#: includes/admin.php:142
+msgid "Off until you turn it on."
+msgstr "Spento finché non lo attivi tu."
+
+#: includes/admin.php:147
+msgid "Preview"
+msgstr "Anteprima"
+
+#: includes/admin.php:154
+msgid "Add it to a page"
+msgstr "Inserirlo in una pagina"
+
+#: includes/admin.php:155
+msgid "Look for the “Moto Storie Player” block in the editor, or paste one of these shortcodes:"
+msgstr "Cerca il blocco «Moto Storie Player» nell'editor, oppure incolla uno di questi shortcode:"
+
+#: includes/admin.php:159
+msgid "Privacy"
+msgstr "Privacy"
+
+#: includes/admin.php:160
+msgid "Audio, title and cover come from the Moto Storie servers, only after a visitor presses Play."
+msgstr "Audio, titolo e copertina arrivano dai server di Moto Storie, solo dopo che un visitatore preme Play."
+
+#. translators: %s: name of the station.
+#: includes/render.php:41
+#: includes/render.php:185
+#, php-format
+msgid "Listen to %s"
+msgstr "Ascolta %s"
+
+#. translators: %s: name of the station.
+#: includes/render.php:43
+#, php-format
+msgid "Stop %s"
+msgstr "Ferma %s"
+
+#: includes/render.php:44
+#: includes/render.php:205
+msgid "Listen live"
+msgstr "Ascolta la diretta"
+
+#: includes/render.php:45
+msgid "Connecting…"
+msgstr "Collegamento in corso…"
+
+#: includes/render.php:46
+msgid "Now playing live"
+msgstr "In onda adesso"
+
+#: includes/render.php:47
+msgid "The stream is not available right now. Try again in a moment."
+msgstr "La diretta non è disponibile in questo momento. Riprova tra poco."
+
+#: includes/render.php:67
+msgid "Player"
+msgstr "Player"
+
+#: includes/render.php:68
+msgid "Layout"
+msgstr "Formato"
+
+#: includes/render.php:69
+msgid "Card with cover"
+msgstr "Riquadro con copertina"
+
+#: includes/render.php:70
+msgid "Compact"
+msgstr "Compatto"
+
+#: includes/render.php:71
+msgid "Button only"
+msgstr "Solo pulsante"
+
+#: includes/render.php:72
+msgid "Theme"
+msgstr "Tema"
+
+#: includes/render.php:73
+msgid "As in the plugin settings"
+msgstr "Come nelle impostazioni del plugin"
+
+#: includes/render.php:202
+msgid "Live"
+msgstr "In diretta"
+
+#: includes/render.php:218
+msgid "Volume"
+msgstr "Volume"
+
+#: includes/render.php:225
+msgid "Close the player"
+msgstr "Chiudi il player"
+
+#: blocks/player/block.json
+msgctxt "block title"
+msgid "Moto Storie Player"
+msgstr "Moto Storie Player"
+
+#: blocks/player/block.json
+msgctxt "block description"
+msgid "Lets visitors listen to the Moto Storie live stream."
+msgstr "Fa ascoltare ai visitatori la diretta di Moto Storie."
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "radio"
+msgstr "radio"
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "audio"
+msgstr "audio"
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "live"
+msgstr "diretta"

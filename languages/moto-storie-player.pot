@@ -1,0 +1,220 @@
+# Copyright (C) 2026 Moto Storie
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T13:18:18+00:00\n"
+"Project-Id-Version: Moto Storie Player 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/moto-storie-player\n"
+"X-Domain: moto-storie-player\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: moto-storie-player.php:3
+#: includes/admin.php:17
+#: includes/admin.php:117
+msgid "Moto Storie Player"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: moto-storie-player.php:4
+msgid "https://radiomotostorie.it/per-il-tuo-sito.html"
+msgstr ""
+
+#. Description of the plugin
+#: moto-storie-player.php:5
+msgid "Let your visitors listen to Moto Storie, the Italian live stream dedicated to motorcyclists: block, shortcode and optional bottom bar."
+msgstr ""
+
+#. Author of the plugin
+#: moto-storie-player.php:9
+msgid "Moto Storie"
+msgstr ""
+
+#. Author URI of the plugin
+#: moto-storie-player.php:10
+msgid "https://radiomotostorie.it/"
+msgstr ""
+
+#: includes/admin.php:40
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:79
+msgid "This site offers a player for the Moto Storie live stream. When you press Play, your browser connects to the servers of Moto Storie (radio.motostorie.blog and it.radio.motostorie.blog) to receive the audio, the title and the cover of the track. These servers receive your IP address, your browser type and the address of this site. Nothing is sent before you press Play."
+msgstr ""
+
+#: includes/admin.php:80
+msgid "Moto Storie privacy policy"
+msgstr ""
+
+#: includes/admin.php:111
+#: includes/render.php:74
+msgid "Dark"
+msgstr ""
+
+#: includes/admin.php:112
+#: includes/render.php:75
+msgid "Light"
+msgstr ""
+
+#: includes/admin.php:113
+#: includes/render.php:76
+msgid "Same as the device"
+msgstr ""
+
+#: includes/admin.php:123
+msgid "Bottom bar"
+msgstr ""
+
+#: includes/admin.php:125
+msgid "Show the bar on every page"
+msgstr ""
+
+#: includes/admin.php:126
+msgid "Visitors can close it"
+msgstr ""
+
+#: includes/admin.php:130
+msgid "Appearance"
+msgstr ""
+
+#: includes/admin.php:136
+msgid "Button color"
+msgstr ""
+
+#: includes/admin.php:137
+msgid "Show the cover of the track"
+msgstr ""
+
+#: includes/admin.php:140
+msgid "Link to Moto Storie"
+msgstr ""
+
+#: includes/admin.php:141
+msgid "Show a link to the Moto Storie website under the player"
+msgstr ""
+
+#: includes/admin.php:142
+msgid "Off until you turn it on."
+msgstr ""
+
+#: includes/admin.php:147
+msgid "Preview"
+msgstr ""
+
+#: includes/admin.php:154
+msgid "Add it to a page"
+msgstr ""
+
+#: includes/admin.php:155
+msgid "Look for the “Moto Storie Player” block in the editor, or paste one of these shortcodes:"
+msgstr ""
+
+#: includes/admin.php:159
+msgid "Privacy"
+msgstr ""
+
+#: includes/admin.php:160
+msgid "Audio, title and cover come from the Moto Storie servers, only after a visitor presses Play."
+msgstr ""
+
+#. translators: %s: name of the station.
+#: includes/render.php:41
+#: includes/render.php:185
+#, php-format
+msgid "Listen to %s"
+msgstr ""
+
+#. translators: %s: name of the station.
+#: includes/render.php:43
+#, php-format
+msgid "Stop %s"
+msgstr ""
+
+#: includes/render.php:44
+#: includes/render.php:205
+msgid "Listen live"
+msgstr ""
+
+#: includes/render.php:45
+msgid "Connecting…"
+msgstr ""
+
+#: includes/render.php:46
+msgid "Now playing live"
+msgstr ""
+
+#: includes/render.php:47
+msgid "The stream is not available right now. Try again in a moment."
+msgstr ""
+
+#: includes/render.php:67
+msgid "Player"
+msgstr ""
+
+#: includes/render.php:68
+msgid "Layout"
+msgstr ""
+
+#: includes/render.php:69
+msgid "Card with cover"
+msgstr ""
+
+#: includes/render.php:70
+msgid "Compact"
+msgstr ""
+
+#: includes/render.php:71
+msgid "Button only"
+msgstr ""
+
+#: includes/render.php:72
+msgid "Theme"
+msgstr ""
+
+#: includes/render.php:73
+msgid "As in the plugin settings"
+msgstr ""
+
+#: includes/render.php:202
+msgid "Live"
+msgstr ""
+
+#: includes/render.php:218
+msgid "Volume"
+msgstr ""
+
+#: includes/render.php:225
+msgid "Close the player"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block title"
+msgid "Moto Storie Player"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block description"
+msgid "Lets visitors listen to the Moto Storie live stream."
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "radio"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "audio"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "live"
+msgstr ""
